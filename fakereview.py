@@ -1,5 +1,7 @@
 """Shared feature preparation and model class (imported by train_model.py and predict.py)."""
 
+import warnings
+
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, ClassifierMixin
@@ -7,6 +9,9 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+# Newer scikit-learn versions warn about LogisticRegression(C=...); the behaviour is unchanged.
+warnings.filterwarnings("ignore", category=FutureWarning, module="sklearn")
 
 SEED = 42
 
